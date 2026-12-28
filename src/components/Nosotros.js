@@ -18,7 +18,7 @@ const Nosotros = () => (
         </div>
       </div>
       <img
-        src="/images/almacen-refrigerado.jpg"
+        src={`${process.env.PUBLIC_URL}/images/almacen-refrigerado.jpg`}
         alt="Trabajadora con casco y chaleco revisando un almacén refrigerado"
         width="600"
         height="337"

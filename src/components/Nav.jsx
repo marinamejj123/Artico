@@ -34,7 +34,7 @@ const Nav = () => {
     <header className="sticky top-0 z-40 border-b border-linea bg-white">
       <div className="contenedor flex h-[72px] items-center justify-between gap-6">
         <Link to="/" className="flex items-center gap-2.5" aria-label="Artico, ir al inicio">
-          <img src="/images/logo-artico.png" alt="" width="52" height="52" />
+          <img src={`${process.env.PUBLIC_URL}/images/logo-artico.png`} alt="" width="52" height="52" />
           <span className="font-titulo text-2xl font-bold leading-none tracking-wide">ARTICO</span>
         </Link>
 

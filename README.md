@@ -3,7 +3,7 @@
 Sitio web de ARTICO S.R.L. (React + Tailwind).
 
 - `npm install` y luego `npm start` para verlo en tu computadora.
-- `npm run build` genera la carpeta `build`, lista para publicar.
+- `npm run build` genera la carpeta `build`, lista para publicar en GitHub Pages (rama `gh-pages`).
 
 ## Qué editar
 

@@ -25,7 +25,7 @@ const AlCambiarDePagina = () => {
 };
 
 const App = () => (
-  <BrowserRouter>
+  <BrowserRouter basename={process.env.PUBLIC_URL}>
     <AlCambiarDePagina />
     <Nav />
     <main>

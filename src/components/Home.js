@@ -37,7 +37,7 @@ const Home = () => (
           </div>
         </div>
         <img
-          src="/images/camara-instalada.jpg"
+          src={`${process.env.PUBLIC_URL}/images/camara-instalada.jpg`}
           alt="Cámara frigorífica de paneles blancos con dos equipos de frío montados en la pared"
           width="750"
           height="500"

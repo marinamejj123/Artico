@@ -4,7 +4,7 @@ import BotonWhatsApp from "./BotonWhatsApp";
 const TarjetaProducto = ({ producto }) => (
   <article className="flex flex-col overflow-hidden rounded-md border border-linea bg-white">
     <img
-      src={producto.imagen}
+      src={`${process.env.PUBLIC_URL}/${producto.imagen}`}
       alt={producto.nombre}
       loading="lazy"
       className="h-52 w-full border-b border-linea object-contain p-4"
