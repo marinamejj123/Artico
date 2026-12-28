@@ -1,68 +1,46 @@
-import Footer from "./components/Footer/Footer";
-import Banner from "./components/Banner";
-import ShoppingCart from "./components/ShoppingCart";
-import {BrowserRouter, Route, Routes} from 'react-router-dom';
-import Home from "./components/Home"  
-
-import Nav from './components/Nav';
-
-
-import Resume2 from "./components/Resume2";
-import Aboutme from "./components/Aboutme";
+import { useEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import Nav from "./components/Nav";
+import Home from "./components/Home";
 import Projects from "./components/Projects";
+import Nosotros from "./components/Nosotros";
+import Footer from "./components/Footer/Footer";
+import AvisoMedicion from "./components/AvisoMedicion";
 
-import HomePage from "./components/Homepage";
-
-
-/*
-const App = () => {
-  return (
-    <>
-      <div><Banner/>   </div>
-      
-
-      <BrowserRouter>
-        <Routes>
-      
-          <Route path="/" element={<Home />} />
-          <Route path="/ShoppingCart" element={<ShoppingCart />} />
-          <Route path="/Resume2" element={<Resume2 />} />
-          <Route path="/Aboutme" element={<Aboutme />} />
-          <Route path="/Projects" element={<Projects />} />
-          <Route path="/Contact" element={<Contact />} />
-        </Routes>
-      </BrowserRouter>
-
-      
-      <div className="mt-10">
-        <Footer />
-      </div>
-    </>
-  );
+const TITULOS = {
+  "/": "Artico | Equipos y materiales de refrigeración en Bolivia",
+  "/Projects": "Productos | Artico",
+  "/Aboutme": "Nosotros | Artico",
 };
 
-export default App;*/
-const App = () => {
-  return (
-    <BrowserRouter>
-      {/* Menú de navegación: visible en todas las páginas */}
-      <Nav />
-      {/* Rutas para las diferentes páginas */}
+const AlCambiarDePagina = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    document.title = TITULOS[pathname] || "Artico";
+    const destino = hash && document.getElementById(hash.slice(1));
+    if (destino) destino.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+};
+
+const App = () => (
+  <BrowserRouter>
+    <AlCambiarDePagina />
+    <Nav />
+    <main>
       <Routes>
         <Route path="/" element={<Home />} />
-       
-        <Route path="/HomePage" element={<HomePage />} />
-        <Route path="/Resume2" element={<Resume2 />} />
-        <Route path="/Aboutme" element={<Aboutme/>} />
         <Route path="/Projects" element={<Projects />} />
+        <Route path="/Aboutme" element={<Nosotros />} />
+        {/* Direcciones anteriores: se mantienen para no romper enlaces */}
+        <Route path="/Resume2" element={<Navigate to="/Aboutme" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-
-      {/* Pie de página */}
-      <div className="mt-10">
-        <Footer />
-      </div>
-    </BrowserRouter>
-  );
-};
+    </main>
+    <Footer />
+    <AvisoMedicion />
+  </BrowserRouter>
+);
 
 export default App;
